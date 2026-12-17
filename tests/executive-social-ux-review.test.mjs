@@ -126,7 +126,7 @@ test('Executive login retains mandatory Agent Code and guards optional Google si
 test('Executive community post action row uses existing Supabase interaction endpoints',()=>{
   const social=read('assets/js/dashboard-social.js');
   assert.match(feedPage,/dashboard-social\.js/);
-  for(const action of ['like','comment','repost','share']) {
+  for(const action of ['love','comment','repost','share']) {
     assert.match(social,new RegExp('data-social="'+action+'"'));
   }
   assert.match(social,/community_toggle_reaction/);
@@ -160,7 +160,7 @@ test('Dashboard engagement counts are actual queried rows and not mock values',a
         select(){return this},in(){return this},eq(){return this},
         then(resolve,reject){
           const rows=table==='community_reactions'
-            ? [{message_id:'post-a',user_id:'viewer-a',reaction:'like'},
+            ? [{message_id:'post-a',user_id:'viewer-a',reaction:'love'},
                {message_id:'post-a',user_id:'viewer-b',reaction:'like'}]
             : [{message_id:'post-a'}];
           return Promise.resolve({data:rows,error:null}).then(resolve,reject);
@@ -171,7 +171,7 @@ test('Dashboard engagement counts are actual queried rows and not mock values',a
   const context={window:{},document:fakeDocument,navigator:{},location:{origin:'https://dominionstarld.com'},URL};
   vm.runInNewContext(social,context);
   await context.window.DSDashboardSocial.mount({client,memberId:'viewer-a',target:rendered});
-  assert.match(rendered.innerHTML,/2 likes/);
+  assert.match(rendered.innerHTML,/2 loves/);
   assert.match(rendered.innerHTML,/1 comment/);
   assert.match(rendered.innerHTML,/data-social="repost"/);
   assert.match(rendered.innerHTML,/data-social="share"/);
