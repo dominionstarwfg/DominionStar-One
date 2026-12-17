@@ -135,7 +135,7 @@
             <span>${commentCount} ${stats.comments===1?'comment':'comments'}</span>
           </div>
           <div class="ds30-post-actions" role="group" aria-label="Post actions">
-            <button type="button" class="${isLoved?'is-loved':''}" data-social="love" aria-label="Love this post" aria-pressed="${isLoved}">${icon('like')}<span>Like</span></button>
+            <button type="button" class="${isLoved?'is-loved':''}" data-social="love" aria-label="Love this post" aria-pressed="${isLoved}">${icon('love')}<span>Love</span></button>
             <button type="button" data-social="comment" aria-expanded="false">${icon('comment')}<span>Comment</span></button>
             <button type="button" data-social="repost" title="Share the original post to your professional network">${icon('repost')}<span>Repost</span></button>
             <button type="button" data-social="share">${icon('share')}<span>Share</span></button>
