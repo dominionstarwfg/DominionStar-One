@@ -161,7 +161,7 @@ test('Dashboard engagement counts are actual queried rows and not mock values',a
         then(resolve,reject){
           const rows=table==='community_reactions'
             ? [{message_id:'post-a',user_id:'viewer-a',reaction:'love'},
-               {message_id:'post-a',user_id:'viewer-b',reaction:'like'}]
+               {message_id:'post-a',user_id:'viewer-b',reaction:'love'}]
             : [{message_id:'post-a'}];
           return Promise.resolve({data:rows,error:null}).then(resolve,reject);
         }
