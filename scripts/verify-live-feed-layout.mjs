@@ -39,19 +39,19 @@ try{
       await page.addScriptTag({url:origin+'/assets/js/dashboard-social.js'});
       const target=surface==='feed'?'feedPageStream':'dashboardSocialPreview';
       await page.evaluate(async ({seed,target})=>{
-        const state=window.__layoutTest={liked:false,comments:[],reposts:[],failRefresh:false,copied:''};
+        const state=window.__layoutTest={loved:false,comments:[],reposts:[],failRefresh:false,copied:''};
         Object.defineProperty(navigator,'share',{configurable:true,value:undefined});
         Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{state.copied=value;}}});
         const client={
           storage:{from:()=>({createSignedUrl:async()=>({data:{signedUrl:location.origin+'/synthetic-portrait.png'},error:null})})},
           rpc:async(name,args)=>{
-            if(name==='community_toggle_reaction'){state.liked=!state.liked;return {data:state.liked,error:null};}
+            if(name==='community_toggle_reaction'){state.loved=!state.loved;return {data:state.loved,error:null};}
             if(name!=='list_community_feed')throw Error('Unexpected RPC '+name);
             if(state.failRefresh)return {data:null,error:new Error('Simulated refresh failure')};
             return {data:seed,error:null};
           },
           from:name=>({
-            select:()=>({in:()=>name==='community_comments'?{eq:async()=>({data:state.comments.map(c=>({message_id:c.message_id})),error:null})}:Promise.resolve({data:state.liked?[{message_id:'short',user_id:'layout-test-member',reaction:'like'}]:[],error:null})}),
+            select:()=>({in:()=>name==='community_comments'?{eq:async()=>({data:state.comments.map(c=>({message_id:c.message_id})),error:null})}:Promise.resolve({data:state.loved?[{message_id:'short',user_id:'layout-test-member',reaction:'love'}]:[],error:null})}),
             insert:async value=>{if(name==='community_comments')state.comments.push(value);else if(name==='community_messages')state.reposts.push(value);else throw Error('Unexpected insert '+name);return {error:null};}
           })
         };
@@ -105,11 +105,11 @@ try{
       // Exercise the existing authenticated-renderer event handlers.
       if(width===1536||width===390){
         const card=page.locator('#'+target+' [data-post-id="short"]');
-        const like=card.locator('[data-social="like"]');
+        const like=card.locator('[data-social="love"]');
         await like.click();
-        await page.waitForFunction(target=>document.querySelector('#'+target+' [data-post-id="short"] [data-social="like"]')?.getAttribute('aria-pressed')==='true',target);
+        await page.waitForFunction(target=>document.querySelector('#'+target+' [data-post-id="short"] [data-social="love"]')?.getAttribute('aria-pressed')==='true',target);
         await like.click();
-        await page.waitForFunction(target=>document.querySelector('#'+target+' [data-post-id="short"] [data-social="like"]')?.getAttribute('aria-pressed')==='false',target);
+        await page.waitForFunction(target=>document.querySelector('#'+target+' [data-post-id="short"] [data-social="love"]')?.getAttribute('aria-pressed')==='false',target);
         await card.locator('[data-social="comment"]').click();
         await card.locator('textarea').fill('A real-handler comment test');
         await card.locator('.ds30-comment-form button[type="submit"]').click();
