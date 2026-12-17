@@ -100,3 +100,74 @@ test('Login code avoids script-scheme form actions while Google release flag rem
   assert.match(source,/googleEnabled = window\.DOMINIONSTAR_AUTH_FEATURES\?\.googleSignIn === true/);
   assert.match(readFileSync(new URL('../assets/js/member-login-google-flags.js',import.meta.url),'utf8'),/googleSignIn:\s*false/);
 });
+
+const authSource=readFileSync(new URL('../assets/js/member-auth.js',import.meta.url),'utf8');
+
+async function authFetchHarness(outcomes){
+  const sequence=[...outcomes];
+  let attempts=0;
+  let options;
+  const window={
+    DOMINIONSTAR_SUPABASE:{url:'https://example.supabase.co',anonKey:'test-publishable-key'},
+    fetch:async request=>{
+      attempts+=1;
+      const outcome=sequence.shift() ?? 200;
+      if(outcome instanceof Error)throw outcome;
+      return new Response('',{status:outcome});
+    },
+    supabase:{
+      createClient(_url,_key,receivedOptions){options=receivedOptions;return {};}
+    }
+  };
+  const document={querySelector:()=>({})};
+  vm.runInNewContext(authSource,{
+    window,document,Request,Response,URL,TypeError,setTimeout,console
+  },{timeout:2000});
+  await window.DSAuth.init();
+  return {fetch:options.global.fetch,attempts:()=>attempts};
+}
+
+test('Auth POST retries a transient Supabase/Cloudflare 526 and succeeds',async()=>{
+  const h=await authFetchHarness([526,200]);
+  const response=await h.fetch(new Request('https://example.supabase.co/auth/v1/signup',{
+    method:'POST',headers:{'content-type':'application/json'},body:'{"email":"agent@example.test"}'
+  }));
+  assert.equal(response.status,200);
+  assert.equal(h.attempts(),2);
+});
+
+test('Auth POST retries transient upstream 5xx responses only within its retry budget',async()=>{
+  const h=await authFetchHarness([526,503,502,526,200]);
+  const response=await h.fetch(new Request('https://example.supabase.co/auth/v1/token?grant_type=password',{
+    method:'POST',headers:{'content-type':'application/json'},body:'{"email":"agent@example.test"}'
+  }));
+  assert.equal(response.status,526);
+  assert.equal(h.attempts(),4);
+});
+
+test('Auth credential and validation errors are never retried',async()=>{
+  const h=await authFetchHarness([400,200]);
+  const response=await h.fetch(new Request('https://example.supabase.co/auth/v1/signup',{
+    method:'POST',headers:{'content-type':'application/json'},body:'{}'
+  }));
+  assert.equal(response.status,400);
+  assert.equal(h.attempts(),1);
+});
+
+test('Non-auth requests are never retried by the authentication transport',async()=>{
+  const h=await authFetchHarness([526,200]);
+  const response=await h.fetch(new Request('https://example.supabase.co/rest/v1/member_profiles',{
+    method:'GET'
+  }));
+  assert.equal(response.status,526);
+  assert.equal(h.attempts(),1);
+});
+
+test('A transient network exception on Auth POST is retried once connection recovers',async()=>{
+  const h=await authFetchHarness([new TypeError('Failed to fetch'),200]);
+  const response=await h.fetch(new Request('https://example.supabase.co/auth/v1/token?grant_type=password',{
+    method:'POST',headers:{'content-type':'application/json'},body:'{"email":"agent@example.test"}'
+  }));
+  assert.equal(response.status,200);
+  assert.equal(h.attempts(),2);
+});
