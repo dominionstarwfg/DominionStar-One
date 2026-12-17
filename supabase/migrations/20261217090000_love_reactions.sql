@@ -1,8 +1,8 @@
 -- Replace the old Like reaction with Love while preserving existing reactions.
-update public.community_reactions set reaction = 'love' where reaction = 'like';
-
 alter table public.community_reactions
   drop constraint if exists community_reactions_reaction_check;
+
+update public.community_reactions set reaction = 'love' where reaction = 'like';
 alter table public.community_reactions
   add constraint community_reactions_reaction_check
   check (reaction = any (array['love'::text, 'celebrate'::text, 'support'::text, 'insightful'::text]));
