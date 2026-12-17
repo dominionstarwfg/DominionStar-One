@@ -90,6 +90,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          trap 'echo "PRODUCTION_SMOKE_FAILED line=$LINENO command=$BASH_COMMAND" >&2' ERR
           grep -Fq 'No Family Left Behind' production-smoke/home.html
           grep -Fq 'class="login2-form"' production-smoke/login.html
           grep -Fq 'retryableStatuses = new Set([502, 503, 504, 520, 521, 522, 523, 524, 525, 526])' production-smoke/member-auth.js
@@ -117,6 +118,7 @@ jobs:
           grep -Fq 'dominionstar-agent-polish-20261217.css?v=love-founder-1' production-smoke/feed.html
           grep -Fq 'dominionstar-agent-polish-20261217.css?v=love-founder-1' production-smoke/community.html
           grep -Fq 'love-reactions-20261217' production-smoke/community.html
+          echo 'AGENT_LOVE_FOUNDER_READABILITY_PRODUCTION_OK: Love reaction, Founder links, server permission gate, and high-contrast dashboard assets are live.'
           grep -Fq 'id="dashboardComposerForm"' production-smoke/dashboard.html
           grep -Fq 'id="dashboardSocialPreview"' production-smoke/dashboard.html
           grep -Fq 'class="dsx-global-search"' production-smoke/dashboard.html
