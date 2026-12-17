@@ -120,10 +120,17 @@
   setIdentityText('heroContractLevel', contractLevelText);
   // Render visible identity immediately. Permission lookups must never hold up
   // the authenticated member greeting or contract level.
-  const founderLink = document.getElementById('founderControlLink');
+  const founderLinks = [
+    document.getElementById('founderControlLink'),
+    document.getElementById('founderDashboardLink')
+  ];
+  const founderNavHeading = document.getElementById('founderNavHeading');
   Promise.resolve().then(() => withTimeout(supabase.rpc('is_dominionstar_founder'), 5000))
     .then(permission => {
-      if (!permission.error && permission.data === true) founderLink?.classList.remove('member-hidden');
+      if (!permission.error && permission.data === true) {
+        founderLinks.forEach(link => link?.classList.remove('member-hidden'));
+        founderNavHeading?.classList.remove('member-hidden');
+      }
     })
     .catch(() => { /* Fail closed: Founder tools stay hidden. */ });
 
