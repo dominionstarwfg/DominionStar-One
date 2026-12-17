@@ -123,7 +123,7 @@ jobs:
           grep -Fq 'id="dashboardSocialPreview"' production-smoke/dashboard.html
           grep -Fq 'class="dsx-global-search"' production-smoke/dashboard.html
           grep -Fq 'dsx-quick-grid-six' production-smoke/dashboard.html
-          grep -Fq 'resultLimit:1' production-smoke/dashboard-preview.js
+          grep -Fq 'resultLimit:8' production-smoke/dashboard-preview.js
           grep -Fq 'min-height:178px!important' production-smoke/cinematic.css
           grep -Fq 'width:42px!important' production-smoke/cinematic.css
           grep -Fq 'object-fit:cover!important' production-smoke/cinematic.css
