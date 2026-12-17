@@ -27,7 +27,7 @@
     return 'text';
   };
   const icons = {
-    like:'<path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8a3 3 0 0 1 2 3v4h6a2 2 0 0 1 2 2l-2 8a3 3 0 0 1-3 2H7"/>',
+    love:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/>',
     comment:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8Z"/>',
     repost:'<path d="m17 2 4 4-4 4M3 11V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4M21 13v3a2 2 0 0 1-2 2H3"/>',
     share:'<path d="M12 16V3m0 0L7 8m5-5 5 5"/><path d="M4 13v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/>',
@@ -100,10 +100,10 @@
               '<p class="ds30-post-copy">'+linkify(description)+'</p></div>'
           : '<p class="ds30-post-copy">'+linkify(description)+'</p>';
         const stats=counts.get(String(post.id))||{};
-        const likeCount=readableCount(stats.likes||0,stats.reactionsKnown);
+        const loveCount=readableCount(stats.loves||0,stats.reactionsKnown);
         const commentCount=readableCount(stats.comments||0,stats.commentsKnown);
         const initials=author.trim().split(/\s+/).map(word=>word[0]).slice(0,2).join('').toUpperCase();
-        const isLiked=Boolean(stats.viewerLiked);
+        const isLoved=Boolean(stats.viewerLoved);
         return `
         <article class="ds30-social-post" data-post-kind="${kind}" data-post-length="${length}" data-post-id="${escapeHtml(post.id)}">
           <header class="ds30-post-authorbar">
@@ -131,11 +131,11 @@
           ${post.title ? '<h3>'+escapeHtml(post.title)+'</h3>' : ''}
           ${messageContent}
           <div class="ds30-post-engagement" aria-label="Post engagement">
-            <span>${likeCount} ${stats.likes===1?'like':'likes'}</span>
+            <span>${loveCount} ${stats.loves===1?'love':'loves'}</span>
             <span>${commentCount} ${stats.comments===1?'comment':'comments'}</span>
           </div>
           <div class="ds30-post-actions" role="group" aria-label="Post actions">
-            <button type="button" class="${isLiked?'is-liked':''}" data-social="like" aria-pressed="${isLiked}">${icon('like')}<span>Like</span></button>
+            <button type="button" class="${isLoved?'is-loved':''}" data-social="love" aria-label="Love this post" aria-pressed="${isLoved}">${icon('like')}<span>Like</span></button>
             <button type="button" data-social="comment" aria-expanded="false">${icon('comment')}<span>Comment</span></button>
             <button type="button" data-social="repost" title="Share the original post to your professional network">${icon('repost')}<span>Repost</span></button>
             <button type="button" data-social="share">${icon('share')}<span>Share</span></button>
@@ -179,13 +179,13 @@
       avatarUrls=new Map(avatarEntries.filter(item=>item[1]));
       const reactionOk=!reactionResult.error,commentOk=!commentResult.error;
       const counts=new Map(ids.map(id=>[String(id),{
-        likes:0,comments:0,viewerLiked:false,reactionsKnown:reactionOk,commentsKnown:commentOk
+        loves:0,comments:0,viewerLoved:false,reactionsKnown:reactionOk,commentsKnown:commentOk
       }]));
       if(reactionOk)(reactionResult.data||[]).forEach(reaction=>{
         const info=counts.get(String(reaction.message_id));
-        if(!info||reaction.reaction!=='like')return;
-        info.likes+=1;
-        if(reaction.user_id===memberId)info.viewerLiked=true;
+        if(!info||reaction.reaction!=='love')return;
+        info.loves+=1;
+        if(reaction.user_id===memberId)info.viewerLoved=true;
       });
       if(commentOk)(commentResult.data||[]).forEach(comment=>{
         const info=counts.get(String(comment.message_id));
@@ -232,10 +232,10 @@
         if(!form.hidden)form.querySelector('textarea')?.focus();
         return;
       }
-      if(action==='like')return void inFlight(async()=>{
+      if(action==='love')return void inFlight(async()=>{
         notice('Saving your reaction…');
         const result=await client.rpc('community_toggle_reaction',{
-          target_message_id:post.id,target_reaction:'like'
+          target_message_id:post.id,target_reaction:'love'
         });
         if(result.error)throw result.error;
         await refreshAfterSaved('Reaction updated.');
