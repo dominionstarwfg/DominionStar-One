@@ -24,8 +24,15 @@
     if (submit) submit.disabled = true;
     try {
       await work();
-    } catch (_error) {
-      showMessage('Unable to reach the sign-in service. Check your connection and try again.', 'error');
+    } catch (error) {
+      const detail = String(error?.message || '');
+      const transient = /failed to fetch|network|52[0-6]|temporarily unavailable/i.test(detail);
+      showMessage(
+        transient
+          ? 'The secure sign-in service is temporarily unavailable. We retried the connection; please try again in a moment.'
+          : 'Unable to complete this request. Please try again.',
+        'error'
+      );
     } finally {
       pendingForms.delete(form);
       if (submit) submit.disabled = false;
