@@ -55,7 +55,7 @@ test('Unexpected login service exception is shown and submit button recovers',as
   await submit(h.login);
   assert.equal(h.calls.login,1);
   assert.equal(h.login.submitButton.disabled,false);
-  assert.match(h.message.textContent,/Unable to reach the sign-in service/);
+  assert.match(h.message.textContent,/secure sign-in service is temporarily unavailable/);
   assert.equal(h.location.href,'/member-login/');
 });
 test('Double click cannot start a second simultaneous authentication request',async()=>{
@@ -75,7 +75,7 @@ test('Registration failure does not pretend an account was created',async()=>{
   await submit(h.register);
   assert.equal(h.calls.signup,1);
   assert.equal(h.register.submitButton.disabled,false);
-  assert.match(h.message.textContent,/Unable to reach/);
+  assert.match(h.message.textContent,/secure sign-in service is temporarily unavailable/);
   assert.equal(h.register.wasReset,undefined);
 });
 test('Password reset failure does not claim recovery instructions were sent',async()=>{
@@ -83,7 +83,7 @@ test('Password reset failure does not claim recovery instructions were sent',asy
   await submit(h.reset);
   assert.equal(h.calls.reset,1);
   assert.equal(h.reset.submitButton.disabled,false);
-  assert.match(h.message.textContent,/Unable to reach/);
+  assert.match(h.message.textContent,/secure sign-in service is temporarily unavailable/);
   assert.equal(h.reset.wasReset,undefined);
 });
 test('Normal registration and recovery retain their preexisting success messages',async()=>{
