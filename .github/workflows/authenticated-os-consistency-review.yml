@@ -48,6 +48,9 @@ on:
       - 'assets/js/founder-control.js'
       - 'assets/js/community-chat.js'
       - 'assets/js/community-hub.js'
+      - 'assets/css/dominionstar-agent-polish-20261217.css'
+      - 'supabase/migrations/20261217090000_love_reactions.sql'
+      - 'tests/dashboard-love-founder-readability.test.mjs'
       - 'assets/js/direct-messages.js'
       - 'assets/js/professional-profile.js'
       - 'assets/js/qa-center.js'
@@ -193,6 +196,7 @@ jobs:
 
       - name: Authenticated OS regressions
         run: |
+          node --test tests/dashboard-love-founder-readability.test.mjs
           node --test tests/authenticated-os-consistency-review.test.mjs
           node --test tests/founder-os-integrity-review.test.mjs
           node --test tests/workspace-retirement-review.test.mjs

@@ -142,7 +142,7 @@
 
   function reactionLabel(type) {
     return {
-      like:'👍 Like',
+      love:'❤️ Love',
       celebrate:'🎉 Celebrate',
       support:'🤝 Support',
       insightful:'💡 Insightful'
@@ -197,7 +197,7 @@
       const member=post.author||{};
       const comments=(post.comments||[]).filter(comment=>!comment.is_deleted);
       const reactions=post.reactions||[];
-      const reactionCounts={like:0,celebrate:0,support:0,insightful:0};
+      const reactionCounts={love:0,celebrate:0,support:0,insightful:0};
       reactions.forEach(item=>{
         if(Object.prototype.hasOwnProperty.call(reactionCounts,item.reaction)){
           reactionCounts[item.reaction]++;
@@ -236,7 +236,7 @@
         <p class="community-post-body">${linkify(post.body)}</p>
 
         <div class="community-reaction-row">
-          ${['like','celebrate','support','insightful'].map(reaction=>{
+          ${['love','celebrate','support','insightful'].map(reaction=>{
             const active=reactions.some(item=>item.user_id===session.user.id&&item.reaction===reaction);
             return '<button class="community-reaction-button '+(active?'is-active':'')+'" data-reaction="'+reaction+'" type="button" aria-pressed="'+(active?'true':'false')+'">'+reactionLabel(reaction)+' <b>'+reactionCounts[reaction]+'</b></button>';
           }).join('')}
