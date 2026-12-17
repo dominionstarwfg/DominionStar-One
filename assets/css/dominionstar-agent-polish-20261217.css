@@ -1,0 +1,20 @@
+/* DominionStar Agent OS — Love reaction, Founder navigation, and topbar contrast. */
+.dsos-executive .dsos-topbar{color:#17334f!important}
+.dsos-executive .dsos-profile-chip{background:#fff!important;border-color:#d4dee8!important;box-shadow:0 2px 8px rgba(16,42,68,.06)!important}
+.dsos-executive .dsos-top-profile-info>strong{color:#183a59!important;font-size:13px!important;font-weight:850!important;line-height:1.35!important}
+.dsos-executive .dsos-top-profile-info>small{color:#405b75!important;opacity:1!important;font-size:11px!important;font-weight:700!important;line-height:1.4!important}
+.dsos-executive .dsos-top-profile-info .dsos-founding-inline{color:#704b12!important;font-weight:850!important}
+.dsos-executive .dsos-presence-control{background:#fff!important;border-color:#cbd8e4!important}
+.dsos-executive .dsos-presence-control select{color:#294761!important;font-size:12px!important;font-weight:750!important}
+.dsos-executive .dsos-presence-control select option{color:#203c57!important;background:#fff!important}
+.dsos-executive .dsos-top-actions .dsx-top-action{color:#294761!important}
+.dsos-executive .dsos-nav #founderNavHeading{color:#e6c98e!important;font-weight:850!important}
+.dsos-executive .dsos-nav #founderControlLink,.dsos-executive .dsos-nav #founderDashboardLink{color:#f3e7cf!important}
+.dsos-executive .dsos-nav #founderControlLink .ds30-icon,.dsos-executive .dsos-nav #founderDashboardLink .ds30-icon{color:#e7c681!important}
+#feedPageStream .ds30-post-actions button[data-social="love"],.dsos-executive #dashboardSocialPreview .ds30-post-actions button[data-social="love"]{color:#f3dbe0!important}
+#feedPageStream .ds30-post-actions button[data-social="love"] .ds30-action-icon,.dsos-executive #dashboardSocialPreview .ds30-post-actions button[data-social="love"] .ds30-action-icon{stroke:#ff7188!important}
+#feedPageStream .ds30-post-actions button[data-social="love"].is-loved,.dsos-executive #dashboardSocialPreview .ds30-post-actions button[data-social="love"].is-loved{color:#ff7188!important;background:rgba(255,91,121,.15)!important;border-color:rgba(255,113,136,.28)!important}
+#feedPageStream .ds30-post-actions button[data-social="love"]:hover,.dsos-executive #dashboardSocialPreview .ds30-post-actions button[data-social="love"]:hover{color:#fff!important;background:rgba(255,91,121,.18)!important}
+body.ds-auth-os-page .community-reaction-button[data-reaction="love"]{color:#9f2943!important;border-color:#f0c2cc!important;background:#fff5f7!important}
+body.ds-auth-os-page .community-reaction-button[data-reaction="love"]:hover,body.ds-auth-os-page .community-reaction-button[data-reaction="love"].is-active{color:#8e1734!important;border-color:#e99aaa!important;background:#ffe8ed!important;box-shadow:0 0 0 2px rgba(226,67,103,.09)!important}
+@media(max-width:680px){.dsos-executive .dsos-top-profile-info>strong{font-size:12px!important}.dsos-executive .dsos-top-profile-info>small{font-size:10.5px!important}}
