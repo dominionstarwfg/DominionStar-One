@@ -19,7 +19,7 @@ try{
       await page.route('**/*',async route=>{
         const url=new URL(route.request().url());
         if(url.origin!==origin)return route.abort();
-        if(url.pathname==='/synthetic-portrait.svg')return route.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="320"><rect width="160" height="320" fill="#315d88"/><circle cx="80" cy="100" r="45" fill="#e8c895"/></svg>'});
+        if(url.pathname==='/synthetic-portrait.png')return route.fulfill({status:200,contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAKAAAAFACAIAAAC0nuBMAAAElklEQVR4nO3cwXFcRRRA0YHylmAIgyAcAYmQALEQGAmw+FW/VEI2gzzz+/WZe9a21P3uvC5p', 'base64')});
         let relative=url.pathname.replace(/^\/+/,'');
         if(relative.endsWith('/'))relative+='index.html';
         const file=path.resolve(root,relative);
@@ -43,7 +43,7 @@ try{
         Object.defineProperty(navigator,'share',{configurable:true,value:undefined});
         Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{state.copied=value;}}});
         const client={
-          storage:{from:()=>({createSignedUrl:async()=>({data:{signedUrl:location.origin+'/synthetic-portrait.svg'},error:null})})},
+          storage:{from:()=>({createSignedUrl:async()=>({data:{signedUrl:location.origin+'/synthetic-portrait.png'},error:null})})},
           rpc:async(name,args)=>{
             if(name==='community_toggle_reaction'){state.liked=!state.liked;return {data:state.liked,error:null};}
             if(name!=='list_community_feed')throw Error('Unexpected RPC '+name);
