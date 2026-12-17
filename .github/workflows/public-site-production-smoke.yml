@@ -14,6 +14,9 @@ on:
       - 'member-login/**'
       - 'assets/js/member-auth.js'
       - 'assets/css/dominionstar-feed-flow.css'
+      - 'assets/css/dominionstar-agent-polish-20261217.css'
+      - 'assets/js/member-dashboard.js'
+      - 'community/index.html'
       - 'assets/js/direct-messages.js'
       - 'assets/js/notifications-center.js'
       - 'assets/js/community-hub.js'
@@ -56,8 +59,11 @@ jobs:
           curl --fail --silent --show-error --location --retry 2 --retry-delay 3 --connect-timeout 12 --max-time 45 "$base/member-login/" -o production-smoke/login.html
           curl --fail --silent --show-error --location --retry 2 --retry-delay 3 --connect-timeout 12 --max-time 45 "$base/assets/js/member-auth.js" -o production-smoke/member-auth.js
           curl --fail --silent --show-error --location --retry 2 --retry-delay 3 --connect-timeout 12 --max-time 45 "$base/assets/css/dominionstar-feed-flow.css" -o production-smoke/feed-flow.css
+          curl --fail --silent --show-error --location --retry 2 --retry-delay 3 --connect-timeout 12 --max-time 45 "$base/assets/css/dominionstar-agent-polish-20261217.css" -o production-smoke/agent-polish.css
+          curl --fail --silent --show-error --location --retry 2 --retry-delay 3 --connect-timeout 12 --max-time 45 "$base/assets/js/member-dashboard.js" -o production-smoke/member-dashboard.js
           curl --fail --silent --show-error --location --retry 2 --retry-delay 3 --connect-timeout 12 --max-time 45 "$base/member-dashboard/" -o production-smoke/dashboard.html
           curl --fail --silent --show-error --location --retry 2 --retry-delay 3 --connect-timeout 12 --max-time 45 "$base/feed/" -o production-smoke/feed.html
+          curl --fail --silent --show-error --location --retry 2 --retry-delay 3 --connect-timeout 12 --max-time 45 "$base/community/" -o production-smoke/community.html
           curl --fail --silent --show-error --location --retry 2 --retry-delay 3 --connect-timeout 12 --max-time 45 "$base/assets/js/feed.js" -o production-smoke/feed.js
           curl --fail --silent --show-error --location --retry 2 --retry-delay 3 --connect-timeout 12 --max-time 45 "$base/assets/js/dashboard-social.js" -o production-smoke/social.js
           curl --fail --silent --show-error --location --retry 2 --retry-delay 3 --connect-timeout 12 --max-time 45 "$base/assets/js/dashboard-social-preview.js" -o production-smoke/dashboard-preview.js
@@ -97,6 +103,20 @@ jobs:
           grep -Fq 'id="feedPageStream"' production-smoke/feed.html
           grep -Fq "from('community_messages')" production-smoke/feed.js
           grep -Fq 'community_toggle_reaction' production-smoke/social.js
+          grep -Fq 'data-social="love"' production-smoke/social.js
+          grep -Fq "target_reaction:'love'" production-smoke/social.js
+          grep -Fq 'viewerLoved' production-smoke/social.js
+          grep -Fq 'id="founderNavHeading"' production-smoke/dashboard.html
+          grep -Fq 'id="founderControlLink"' production-smoke/dashboard.html
+          grep -Fq 'href="/founder-control/"' production-smoke/dashboard.html
+          grep -Fq 'id="founderDashboardLink"' production-smoke/dashboard.html
+          grep -Fq 'href="/founder-dashboard/"' production-smoke/dashboard.html
+          grep -Fq "supabase.rpc('is_dominionstar_founder')" production-smoke/member-dashboard.js
+          grep -Fq 'color:#405b75!important' production-smoke/agent-polish.css
+          grep -Fq 'dominionstar-agent-polish-20261217.css?v=love-founder-1' production-smoke/dashboard.html
+          grep -Fq 'dominionstar-agent-polish-20261217.css?v=love-founder-1' production-smoke/feed.html
+          grep -Fq 'dominionstar-agent-polish-20261217.css?v=love-founder-1' production-smoke/community.html
+          grep -Fq 'love-reactions-20261217' production-smoke/community.html
           grep -Fq 'id="dashboardComposerForm"' production-smoke/dashboard.html
           grep -Fq 'id="dashboardSocialPreview"' production-smoke/dashboard.html
           grep -Fq 'class="dsx-global-search"' production-smoke/dashboard.html
