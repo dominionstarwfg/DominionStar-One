@@ -277,10 +277,12 @@ done
 for rel in schedule/index.html consultation/index.html; do
   grep -Fq 'data-ds-country' "$DIST/$rel"
   grep -Fq 'data-ds-region' "$DIST/$rel"
-  grep -Fq 'data-ds-timezone' "$DIST/$rel"
-  grep -Fq 'name="time-zone"' "$DIST/$rel"
   grep -Fq 'dominionstar-geography.js' "$DIST/$rel"
 done
+# Only the appointment-request form asks for an appointment time zone.
+# The simplified consultation inquiry intentionally has no scheduling fields.
+grep -Fq 'data-ds-timezone' "$DIST/schedule/index.html"
+grep -Fq 'name="time-zone"' "$DIST/schedule/index.html"
 grep -Fq 'data-ds-region' "$DIST/join/index.html"
 grep -Fq 'data-ds-geography' "$DIST/financial-services/index.html"
 for rel in financial-services/life-insurance/index.html financial-services/long-term-care/index.html; do
