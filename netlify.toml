@@ -6,6 +6,14 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Pull-request previews use a separate static-only package. This publishes the
+# real public pages for visual review while excluding production Netlify
+# functions and Supabase source/configuration.
+[context.deploy-preview]
+  command = "bash scripts/build-netlify-preview.sh"
+  publish = ".preview-package/public"
+  functions = ".preview-package/functions"
+
 # Production-domain boundary:
 # dominionstarld.com serves the public DominionStar website at `/`.
 # Desktop Meet source is excluded by scripts/build-public-netlify.sh and must
