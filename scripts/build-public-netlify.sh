@@ -103,6 +103,7 @@ required_paths=(
   "thank-you.html"
   "events/index.html"
   "knowledge/index.html"
+  "knowledge/books/index.html"
   "mentorship/getting-started/index.html"
   "mentorship/professional-growth/index.html"
   "mentorship/leadership/index.html"
@@ -169,7 +170,7 @@ mkdir -p "$MEET_DIST"
 rsync -a --delete "$MEET_SOURCE/" "$MEET_DIST/"
 
 # The public homepage must be the public DominionStar site, never Meet.
-grep -Fq 'Home — No Family Left Behind | DominionStar Leadership Development' "$DIST/index.html"
+grep -Fq '<title>Family Protection & Financial Services Careers | DominionStar</title>' "$DIST/index.html"
 # Static release identifier helps distinguish a published Netlify deploy from stale hosting.
 grep -Fq 'V10-quality-gate-2026-10-17' "$DIST/index.html"
 grep -Fq '"release": "V10-quality-gate-2026-10-17"' "$DIST/public-release.json"
@@ -241,6 +242,7 @@ fi
 # Ensure all educational routes have correct social-sharing metadata and working in-page navigation.
 for rel in \
   mentorship/getting-started/index.html mentorship/professional-growth/index.html mentorship/leadership/index.html \
+  knowledge/books/index.html \
   opportunity/licensing/index.html opportunity/first-90-days/index.html opportunity/business-building/index.html \
   financial-services/learning-lab/index.html; do
   path="${rel%index.html}"
@@ -277,10 +279,12 @@ done
 for rel in schedule/index.html consultation/index.html; do
   grep -Fq 'data-ds-country' "$DIST/$rel"
   grep -Fq 'data-ds-region' "$DIST/$rel"
-  grep -Fq 'data-ds-timezone' "$DIST/$rel"
-  grep -Fq 'name="time-zone"' "$DIST/$rel"
   grep -Fq 'dominionstar-geography.js' "$DIST/$rel"
 done
+# Only the appointment-request form asks for an appointment time zone.
+# The simplified consultation inquiry intentionally has no scheduling fields.
+grep -Fq 'data-ds-timezone' "$DIST/schedule/index.html"
+grep -Fq 'name="time-zone"' "$DIST/schedule/index.html"
 grep -Fq 'data-ds-region' "$DIST/join/index.html"
 grep -Fq 'data-ds-geography' "$DIST/financial-services/index.html"
 for rel in financial-services/life-insurance/index.html financial-services/long-term-care/index.html; do
@@ -306,7 +310,7 @@ test -s "$DIST/thank-you.html"
 # The existing member and desktop source are preserved; public auth still requires a separate access-control review.
 
 # Educational journeys must be built as independent pages, not booking-form redirects.
-for rel in mentorship/getting-started/index.html mentorship/professional-growth/index.html mentorship/leadership/index.html opportunity/licensing/index.html opportunity/first-90-days/index.html opportunity/business-building/index.html financial-services/life-insurance/index.html financial-services/long-term-care/index.html financial-services/learning-lab/index.html; do
+for rel in mentorship/getting-started/index.html mentorship/professional-growth/index.html mentorship/leadership/index.html opportunity/licensing/index.html opportunity/first-90-days/index.html opportunity/business-building/index.html financial-services/life-insurance/index.html financial-services/long-term-care/index.html financial-services/learning-lab/index.html knowledge/books/index.html; do
   grep -Fq 'class="site-header"' "$DIST/$rel"
   grep -Fq 'tel:+13462042641' "$DIST/$rel"
   grep -Fq 'mailto:dominionstarwfg@gmail.com' "$DIST/$rel"

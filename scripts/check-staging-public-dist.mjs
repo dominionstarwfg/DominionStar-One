@@ -19,7 +19,7 @@ if(!present('_headers'))fail('Netlify security headers missing');
 if(!present('public-release.json'))fail('Public release manifest missing');
 
 const homepage=read('index.html'),meet=read('meet/index.html'),account=read('account-settings/index.html'),redirects=read('_redirects');
-if(!homepage.includes('Home — No Family Left Behind | DominionStar Leadership Development'))
+if(!homepage.includes('Family Protection & Financial Services Careers | DominionStar'))
   fail('Wrong homepage: expected public DominionStar website');
 if(homepage.includes('DominionStar Meet'))fail('Meet application leaked into homepage');
 if(!meet.includes('DominionStar Meet'))fail('Wrong Meet mount at /meet/');

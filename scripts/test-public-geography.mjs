@@ -112,11 +112,17 @@ assert.equal(rejected.appointment.region.value,'','Mismatched country/region URL
 
 for(const path of ['schedule/index.html','consultation/index.html']){
   const html=read(path);
-  for(const field of ['data-ds-country','data-ds-region','data-ds-timezone','name="time-zone"','dominionstar-geography.js']){
+  for(const field of ['data-ds-country','data-ds-region','dominionstar-geography.js']){
     assert.ok(html.includes(field),path+' missing '+field);
   }
   assert.match(html,/data-netlify="true"/);
   assert.match(html,/name="campaign_source"/);
+}
+// Only the appointment-request form asks for an appointment time zone.
+// The simplified consultation inquiry intentionally has no scheduling fields.
+const schedule=read('schedule/index.html');
+for(const field of ['data-ds-timezone','name="time-zone"']){
+  assert.ok(schedule.includes(field),'schedule/index.html missing '+field);
 }
 assert.match(read('join/index.html'),/data-ds-region/);
 assert.match(read('financial-services/index.html'),/data-ds-geography/);
