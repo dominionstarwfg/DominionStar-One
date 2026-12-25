@@ -241,6 +241,7 @@ fi
 # Ensure all educational routes have correct social-sharing metadata and working in-page navigation.
 for rel in \
   mentorship/getting-started/index.html mentorship/professional-growth/index.html mentorship/leadership/index.html \
+  knowledge/books/index.html \
   opportunity/licensing/index.html opportunity/first-90-days/index.html opportunity/business-building/index.html \
   financial-services/learning-lab/index.html; do
   path="${rel%index.html}"
