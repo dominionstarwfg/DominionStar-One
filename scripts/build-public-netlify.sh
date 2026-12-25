@@ -103,6 +103,7 @@ required_paths=(
   "thank-you.html"
   "events/index.html"
   "knowledge/index.html"
+  "knowledge/books/index.html"
   "mentorship/getting-started/index.html"
   "mentorship/professional-growth/index.html"
   "mentorship/leadership/index.html"
@@ -309,7 +310,7 @@ test -s "$DIST/thank-you.html"
 # The existing member and desktop source are preserved; public auth still requires a separate access-control review.
 
 # Educational journeys must be built as independent pages, not booking-form redirects.
-for rel in mentorship/getting-started/index.html mentorship/professional-growth/index.html mentorship/leadership/index.html opportunity/licensing/index.html opportunity/first-90-days/index.html opportunity/business-building/index.html financial-services/life-insurance/index.html financial-services/long-term-care/index.html financial-services/learning-lab/index.html; do
+for rel in mentorship/getting-started/index.html mentorship/professional-growth/index.html mentorship/leadership/index.html opportunity/licensing/index.html opportunity/first-90-days/index.html opportunity/business-building/index.html financial-services/life-insurance/index.html financial-services/long-term-care/index.html financial-services/learning-lab/index.html knowledge/books/index.html; do
   grep -Fq 'class="site-header"' "$DIST/$rel"
   grep -Fq 'tel:+13462042641' "$DIST/$rel"
   grep -Fq 'mailto:dominionstarwfg@gmail.com' "$DIST/$rel"
