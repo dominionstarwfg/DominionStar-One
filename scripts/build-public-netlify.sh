@@ -169,7 +169,7 @@ mkdir -p "$MEET_DIST"
 rsync -a --delete "$MEET_SOURCE/" "$MEET_DIST/"
 
 # The public homepage must be the public DominionStar site, never Meet.
-grep -Fq '<title>Family Protection &amp; Financial Services Careers | DominionStar</title>' "$DIST/index.html"
+grep -Fq '<title>Family Protection & Financial Services Careers | DominionStar</title>' "$DIST/index.html"
 # Static release identifier helps distinguish a published Netlify deploy from stale hosting.
 grep -Fq 'V10-quality-gate-2026-10-17' "$DIST/index.html"
 grep -Fq '"release": "V10-quality-gate-2026-10-17"' "$DIST/public-release.json"
